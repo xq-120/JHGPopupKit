@@ -15,9 +15,9 @@
     if (self) {
         _contentViewCorner = 8.0;
         
-        _topMargin = 30;
-        _titleContentMargin = 15;
-        _contentBtnMargin = 30;
+        _topMargin = 26;
+        _titleContentMargin = 12;
+        _contentBtnMargin = 22;
         
         _alertViewEdgeMargin = 30;
         _maxAlertWidth = 315;
@@ -27,7 +27,7 @@
         _buttonIntervalMargin = 12;
         _bottomMargin = 0;
         
-        _buttonHeight = 50;
+        _buttonHeight = 52;
         _minAlertHeight = -1;
         
         _buttonLayoutStyle = JHGAlertViewButtonLayoutStyleHorizon;
@@ -51,6 +51,7 @@
 
 /// 横向跟随宿主安全区，宽屏时限制内容宽度。
 - (void)makeSubviewContraints {
+    CGFloat separatorThickness = 1.0 / [UIScreen mainScreen].scale;
     MASViewAttribute *safeWidth = [[MASViewAttribute alloc] initWithView:self item:self.safeAreaLayoutGuide layoutAttribute:NSLayoutAttributeWidth];
     MASViewAttribute *safeCenterX = [[MASViewAttribute alloc] initWithView:self item:self.safeAreaLayoutGuide layoutAttribute:NSLayoutAttributeCenterX];
     [self.contentView mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -80,7 +81,7 @@
             make.leading.equalTo(self.contentView).offset(0);
             make.trailing.equalTo(self.contentView).offset(-0);
             make.top.equalTo(self.leftBtn.mas_top).offset(0);
-            make.height.mas_equalTo(0.5);
+            make.height.mas_equalTo(separatorThickness);
         }];
         
         [self.leftBtn mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -106,11 +107,12 @@
                 make.trailing.equalTo(self.contentView);
             }];
             
+            // 竖向分割线从横线下方延伸到按钮行底部。
             [self.line2View mas_makeConstraints:^(MASConstraintMaker *make) {
-                make.top.equalTo(self.line1View.mas_bottom).offset(10);
+                make.top.equalTo(self.line1View.mas_bottom);
                 make.centerX.equalTo(self.contentView);
-                make.bottom.equalTo(self.contentView).offset(-10);
-                make.width.mas_equalTo(0.5);
+                make.bottom.equalTo(self.leftBtn.mas_bottom);
+                make.width.mas_equalTo(separatorThickness);
             }];
         }
     } else {
@@ -118,7 +120,7 @@
             make.leading.equalTo(self.contentView).offset(0);
             make.trailing.equalTo(self.contentView).offset(-0);
             make.top.equalTo(self.leftBtn.mas_top).offset(0);
-            make.height.mas_equalTo(0.5);
+            make.height.mas_equalTo(separatorThickness);
         }];
         
         [self.leftBtn mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -142,7 +144,7 @@
                 make.top.equalTo(self.leftBtn.mas_bottom).offset(self.buttonIntervalMargin / 2.0);
                 make.leading.equalTo(self.contentView).offset(0);
                 make.trailing.equalTo(self.contentView).offset(-0);
-                make.height.mas_equalTo(0.5);
+                make.height.mas_equalTo(separatorThickness);
             }];
             
             [self.rightBtn mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -188,7 +190,7 @@
 - (UIView *)line1View {
     if (_line1View == nil) {
         UIView *v = [UIView new];
-        v.backgroundColor = [UIColor colorWithRed:0/255.0 green:0/255.0 blue:0/255.0 alpha:0.05];
+        v.backgroundColor = [UIColor colorWithWhite:0 alpha:0.09];
         _line1View = v;
     }
     return _line1View;
@@ -197,7 +199,7 @@
 - (UIView *)line2View {
     if (_line2View == nil) {
         UIView *v = [UIView new];
-        v.backgroundColor = [UIColor colorWithRed:0/255.0 green:0/255.0 blue:0/255.0 alpha:0.05];
+        v.backgroundColor = [UIColor colorWithWhite:0 alpha:0.09];
         _line2View = v;
     }
     return _line2View;

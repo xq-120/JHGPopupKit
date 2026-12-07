@@ -36,6 +36,7 @@ typedef NS_ENUM(NSInteger, JHGAlertViewButtonLayoutStyle) {
 
 @property (nonatomic, assign) CGFloat buttonIntervalMargin;
 
+/// 按钮的默认高度为 52 pt。请在展示前设置。
 @property (nonatomic, assign) CGFloat buttonHeight;
 
 @property (nonatomic, assign) CGFloat minAlertHeight;
