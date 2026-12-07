@@ -20,7 +20,7 @@
         _contentBtnMargin = 30;
         
         _alertViewEdgeMargin = 30;
-        _maxAlertWidth = 360;
+        _maxAlertWidth = 315;
         _titleEdgeMargin = 20;
         _contentEdgeMargin = 20;
         _buttonEdgeMargin = 20;
