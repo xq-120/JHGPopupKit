@@ -13,7 +13,7 @@
 - (instancetype)initWithFrame:(CGRect)frame {
     self = [super initWithFrame:frame];
     if (self) {
-        _contentViewCorner = 8.0;
+        _contentViewCorner = 23.0;
         
         _topMargin = 26;
         _titleContentMargin = 12;
